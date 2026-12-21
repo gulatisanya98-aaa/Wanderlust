@@ -1,26 +1,64 @@
+require("dotenv").config();
+
 const mongoose = require("mongoose");
 const initData = require("./data.js");
 const Listing = require("../models/listing.js");
+const User = require("../models/user.js");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+async function initDB() {
+    try {
+        if (!process.env.ATLASDB_URL) {
+            throw new Error("ATLASDB_URL is missing");
+        }
 
-main()
-  .then(() => {
-    console.log("connected to DB");
-  })
-  .catch((err) => {
-    console.log(err);
-  });
+        if (!process.env.SEED_OWNER_ID) {
+            throw new Error("SEED_OWNER_ID is missing");
+        }
 
-async function main() {
-  await mongoose.connect(MONGO_URL);
+        await mongoose.connect(process.env.ATLASDB_URL);
+        console.log("Connected to MongoDB");
+
+        const owner = await User.findById(
+            process.env.SEED_OWNER_ID
+        );
+
+        if (!owner) {
+            throw new Error("Owner user not found");
+        }
+
+        const listings = initData.data.map(obj => ({
+            ...obj,
+            owner: owner._id
+        }));
+
+        // Validate all listings before saving
+        for (const listing of listings) {
+            await new Listing(listing).validate();
+        }
+
+        for (const listing of listings) {
+            await Listing.updateOne(
+                {
+                    title: listing.title,
+                    location: listing.location
+                },
+                {
+                    $setOnInsert: listing
+                },
+                {
+                    upsert: true,
+                    runValidators: true
+                }
+            );
+        }
+
+        console.log("Listings seeded successfully");
+    } catch (err) {
+        console.error("Seed failed:", err.message);
+        process.exitCode = 1;
+    } finally {
+        await mongoose.disconnect();
+    }
 }
-
-const initDB = async () => {
-  // await Listing.deleteMany({});
-  initData.data=initData.data.map((obj)=>({...obj,owner:"6b2108e8d9b600e062d9c5d3"}));
-  await Listing.insertMany(initData.data);
-  console.log("data was initialized");
-};
 
 initDB();
