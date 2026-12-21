@@ -9,7 +9,14 @@ const sampleListings = [
     "price": 4800,
     "location": "Manali",
     "country": "India",
-    "category": "Mountains"
+    "category": "Mountains",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        77.19,
+        32.24
+      ]
+    }
   },
   {
     "title": "Sea Breeze Villa in Bali",
@@ -21,7 +28,14 @@ const sampleListings = [
     "price": 12500,
     "location": "Bali",
     "country": "Indonesia",
-    "category": "Rooms"
+    "category": "Rooms",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        115.19,
+        -8.41
+      ]
+    }
   },
   {
     "title": "The Jaipur Heritage Haveli",
@@ -33,7 +47,14 @@ const sampleListings = [
     "price": 6900,
     "location": "Jaipur",
     "country": "India",
-    "category": "Castles"
+    "category": "Castles",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        75.79,
+        26.91
+      ]
+    }
   },
   {
     "title": "Lakeside Log Cabin",
@@ -45,7 +66,14 @@ const sampleListings = [
     "price": 9800,
     "location": "Lake Tahoe",
     "country": "United States",
-    "category": "Mountains"
+    "category": "Mountains",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -120.03,
+        39.1
+      ]
+    }
   },
   {
     "title": "Skyline Loft in Manhattan",
@@ -57,7 +85,14 @@ const sampleListings = [
     "price": 14500,
     "location": "New York City",
     "country": "United States",
-    "category": "Iconic Cities"
+    "category": "Iconic Cities",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -74.01,
+        40.71
+      ]
+    }
   },
   {
     "title": "Tuscany Vineyard Villa",
@@ -69,7 +104,14 @@ const sampleListings = [
     "price": 11200,
     "location": "Florence",
     "country": "Italy",
-    "category": "Farms"
+    "category": "Farms",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        11.26,
+        43.77
+      ]
+    }
   },
   {
     "title": "Secluded Forest Treehouse",
@@ -81,7 +123,14 @@ const sampleListings = [
     "price": 6200,
     "location": "Portland",
     "country": "United States",
-    "category": "Farms"
+    "category": "Farms",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -122.68,
+        45.52
+      ]
+    }
   },
   {
     "title": "Maldives Oceanfront Escape",
@@ -93,7 +142,14 @@ const sampleListings = [
     "price": 18500,
     "location": "Maldives",
     "country": "Maldives",
-    "category": "Amazing Pools"
+    "category": "Amazing Pools",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        73.51,
+        4.18
+      ]
+    }
   },
   {
     "title": "Banff Alpine Hideaway",
@@ -105,7 +161,14 @@ const sampleListings = [
     "price": 10700,
     "location": "Banff",
     "country": "Canada",
-    "category": "Mountains"
+    "category": "Mountains",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -115.57,
+        51.18
+      ]
+    }
   },
   {
     "title": "Amsterdam Canal House",
@@ -117,7 +180,14 @@ const sampleListings = [
     "price": 8900,
     "location": "Amsterdam",
     "country": "Netherlands",
-    "category": "Iconic Cities"
+    "category": "Iconic Cities",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        4.9,
+        52.37
+      ]
+    }
   },
   {
     "title": "Scottish Castle Guesthouse",
@@ -129,7 +199,14 @@ const sampleListings = [
     "price": 13400,
     "location": "Highlands",
     "country": "Scotland",
-    "category": "Castles"
+    "category": "Castles",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -4.22,
+        57.48
+      ]
+    }
   },
   {
     "title": "Costa Rica Surfside Retreat",
@@ -141,7 +218,14 @@ const sampleListings = [
     "price": 7600,
     "location": "Puntarenas",
     "country": "Costa Rica",
-    "category": "Rooms"
+    "category": "Rooms",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -84.83,
+        9.98
+      ]
+    }
   }
 ];
 
