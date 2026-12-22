@@ -1,6 +1,7 @@
 <% layout("/layouts/boilerplate") %>
 
 <style>
+  /* Category filters */
   #filters {
     display: flex;
     align-items: center;
@@ -41,6 +42,7 @@
     display: none;
   }
 
+  /* Listing cards */
   .wander-listings .listing-card {
     width: 100%;
     margin: 0 0 1rem;
@@ -68,6 +70,69 @@
     color: #222;
   }
 
+  /* What's Next section */
+  .next-section {
+    margin-top: 3rem;
+    padding: 2rem 0;
+    border-top: 1px solid #ddd;
+  }
+
+  .next-section h2 {
+    font-weight: 700;
+    color: #222;
+  }
+
+  .next-subtitle {
+    color: #666;
+    margin-bottom: 1.5rem;
+  }
+
+  .roadmap-card {
+    background: linear-gradient(135deg, #fff7f7, #fff);
+    border: 1px solid #f1dada;
+    border-radius: 18px;
+    padding: 20px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+  }
+
+  .roadmap-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  .roadmap-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .roadmap-icon {
+    font-size: 2rem;
+  }
+
+  .planned-badge {
+    background: #fe424d;
+    color: white;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .roadmap-card h5 {
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+
+  .roadmap-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Mobile */
   @media (max-width: 767px) {
     .wander-listings .card-img-top {
       height: 16rem;
@@ -76,9 +141,32 @@
     #filters {
       gap: 1rem;
     }
+
+    .next-section {
+      margin-top: 1.5rem;
+    }
+
+    .next-section h2 {
+      font-size: 1.6rem;
+    }
+
+    .roadmap-card {
+      padding: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .roadmap-card {
+      transition: none;
+    }
+
+    .roadmap-card:hover {
+      transform: none;
+    }
   }
 </style>
 
+<!-- Category Filters -->
 <div id="filters">
 
   <a href="/listings" class="filter">
@@ -102,36 +190,48 @@
   %>
 
   <% for (const [name, icon] of categories) { %>
+
     <a href="/listings?category=<%= encodeURIComponent(name) %>"
        class="filter">
+
       <i class="<%= icon %>"></i>
       <p><%= name %></p>
+
     </a>
+
   <% } %>
 
   <div class="tax-toggle">
-    <div class="form-check form-switch">
-      <input class="form-check-input"
-             type="checkbox"
-             id="flexSwitchCheckDefault">
 
-      <label class="form-check-label"
-             for="flexSwitchCheckDefault">
+    <div class="form-check form-switch">
+
+      <input
+        class="form-check-input"
+        type="checkbox"
+        id="flexSwitchCheckDefault">
+
+      <label
+        class="form-check-label"
+        for="flexSwitchCheckDefault">
         Display total after taxes
       </label>
+
     </div>
+
   </div>
 
 </div>
 
+<!-- Listing Cards -->
 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-2 wander-listings">
 
   <% for (const listing of allListings) { %>
 
     <div class="col">
 
-      <a href="/listings/<%= listing._id %>"
-         class="listing-link">
+      <a
+        href="/listings/<%= listing._id %>"
+        class="listing-link">
 
         <div class="card listing-card">
 
@@ -149,12 +249,17 @@
 
               <br>
 
-              <span class="listing-price"
-                    data-price="<%= listing.price || 0 %>">
+              <span
+                class="listing-price"
+                data-price="<%= listing.price || 0 %>">
+
                 ₹<%= (listing.price || 0).toLocaleString("en-IN") %>/night
+
               </span>
 
-              <i class="tax-info"> +18% GST</i>
+              <i class="tax-info">
+                +18% GST (demo)
+              </i>
 
             </p>
 
@@ -170,17 +275,108 @@
 
 </div>
 
+<!-- What's Next for Wanderlust -->
+<section class="next-section">
+
+  <h2>✨ What's Next for Wanderlust</h2>
+
+  <p class="next-subtitle">
+    Discover the exciting features we're planning
+    to make your next getaway even better.
+  </p>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+
+    <%
+      const features = [
+
+        [
+          "❤️",
+          "Wishlist",
+          "Save your favorite stays and revisit them whenever you plan a trip."
+        ],
+
+        [
+          "📅",
+          "Smart Booking",
+          "Choose check-in dates, guests and reserve available stays."
+        ],
+
+        [
+          "💬",
+          "Message Host",
+          "Connect directly with hosts and ask questions before booking."
+        ],
+
+        [
+          "📸",
+          "Photo Gallery",
+          "Explore multiple photos of each property in a beautiful gallery."
+        ],
+
+        [
+          "🏡",
+          "Host Dashboard",
+          "Manage your properties and track reservations in one place."
+        ],
+
+        [
+          "🧳",
+          "My Trips",
+          "View your upcoming reservations and previous stays."
+        ]
+
+      ];
+    %>
+
+    <% for (const [icon, title, description] of features) { %>
+
+      <div class="col">
+
+        <div class="roadmap-card h-100">
+
+          <div class="roadmap-header">
+
+            <span class="roadmap-icon">
+              <%= icon %>
+            </span>
+
+            <span class="planned-badge">
+              Planned
+            </span>
+
+          </div>
+
+          <h5>
+            <%= title %>
+          </h5>
+
+          <p class="mb-0">
+            <%= description %>
+          </p>
+
+        </div>
+
+      </div>
+
+    <% } %>
+
+  </div>
+
+</section>
+
+<!-- Tax Toggle -->
 <script>
-  const taxSwitch = document.getElementById("flexSwitchCheckDefault");
+  const taxSwitch = document.getElementById(
+    "flexSwitchCheckDefault"
+  );
 
-  taxSwitch.addEventListener("change", () => {
-
+  function updateListingPrices() {
     document.querySelectorAll(".tax-info").forEach(info => {
       info.style.display = taxSwitch.checked ? "inline" : "none";
     });
 
     document.querySelectorAll(".listing-price").forEach(price => {
-
       const basePrice = Number(price.dataset.price);
 
       const total = taxSwitch.checked
@@ -191,8 +387,9 @@
         "₹" + total.toLocaleString("en-IN", {
           maximumFractionDigits: 2
         }) + "/night";
-
     });
+  }
 
-  });
+  taxSwitch.addEventListener("change", updateListingPrices);
+  updateListingPrices();
 </script>
