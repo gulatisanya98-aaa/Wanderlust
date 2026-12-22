@@ -181,3 +181,23 @@ body {
         justify-content: flex-start;
     }
 }
+@media (max-width: 767px) {
+    .show-card .show-img {
+        height: 240px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .show-card .card-body {
+        padding: 1rem 0 !important;
+    }
+
+    #map {
+        width: 100%;
+        height: 300px;
+    }
+
+    .btns {
+        justify-content: flex-start;
+    }
+}
