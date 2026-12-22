@@ -1,58 +1,122 @@
 <style>
-  .search-btn{
-   background-color:#fe424d;
-   color:#fff;
-   border-radius:25px;
-   padding:0 1rem 0 1 rem;
-
+  .search-btn {
+    background-color: #fe424d;
+    color: white;
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
   }
-  .search-btn:hover{
-   background-color:#fe424d;
-   color:#fff;
-  }
-  .search-btn i{
-    display:inline;
-    margin-right:0.5rem;
 
+  .search-btn:hover {
+    background-color: #e93642;
+    color: white;
   }
-  .search-inp{
-    border-radius:25px;
-    padding:0.5rem 3rem 0.5rem 3rem;
-    font-size:1rem;
 
+  .search-btn i {
+    margin-right: 0.4rem;
+  }
+
+  .search-inp {
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    min-width: 0;
+  }
+
+  .wander-navbar .search-form {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .wander-navbar .navbar-collapse {
+    gap: 1rem;
+  }
+
+  @media (max-width: 991px) {
+    .wander-navbar .search-form {
+      width: 100%;
+      margin: 0.75rem 0;
+    }
+
+    .wander-navbar .search-inp {
+      flex: 1;
+      width: 100%;
+    }
+
+    .wander-navbar .navbar-collapse {
+      padding-bottom: 0.75rem;
+    }
   }
 </style>
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top wander-navbar">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/listings" ><i class="fa-regular fa-compass"></i></a>
 
-    <div class="navbar-nav">
-      <a class="nav-link" href="/listings">Explore</a>
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-regular fa-compass"></i>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#wanderNav"
+      aria-controls="wanderNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="wanderNav">
+
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+
+      <form class="search-form mx-lg-auto"
+            action="/listings"
+            method="GET"
+            role="search">
+
+        <input
+          class="form-control search-inp"
+          type="search"
+          name="search"
+          placeholder="Search destinations"
+          aria-label="Search destinations">
+
+        <button class="btn search-btn" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Search
+        </button>
+
+      </form>
+
+      <div class="navbar-nav ms-lg-auto">
+
+        <a class="nav-link" href="/listings/new">
+          Airbnb your home
+        </a>
+
+        <% if (!currUser) { %>
+
+          <a class="nav-link" href="/signup">
+            <b>Signup</b>
+          </a>
+
+          <a class="nav-link" href="/login">
+            <b>Login</b>
+          </a>
+
+        <% } else { %>
+
+          <a class="nav-link" href="/logout">
+            <b>Logout</b>
+          </a>
+
+        <% } %>
+
+      </div>
+
     </div>
-    <div class="navbar-nav ms-auto">
-    <form class="d-flex" role="search" action="/listings" method="GET">
-  <input
-    class="form-control me-2 search-inp"
-    type="search"
-    name="search"
-    placeholder="Search destinations"
-  >
-
-  <button class="btn search-btn" type="submit">
-    <i class="fa-solid fa-magnifying-glass"></i>Search
-  </button>
-</form>
-
-    </div>
-        <div class="navbar-nav ms-auto">
-          <a class="nav-link" href="/listings/new">Airbnb your home</a>
-          <% if(!currUser){ %>
-      <a class="nav-link" href="/signup"><b>Signup </b></a>
-      <a class="nav-link" href="/login"><b> Login</b></a>
-      <% } %>
-      <% if(currUser){ %>
-      <a class="nav-link" href="/logout"><b> Logout</b></a>
-      <% } %>
-    </div> 
   </div>
 </nav>
