@@ -196,6 +196,30 @@ body {
         width: 100%;
         height: 300px;
     }
+    .next-section {
+    margin-top: 2rem;
+    border-top: 1px solid #ddd;
+}
+
+.roadmap-card {
+    background: #fff7f7;
+    border: 1px solid #f1dada;
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.roadmap-icon {
+    font-size: 2rem;
+}
+
+.planned-badge {
+    float: right;
+    background: #fe424d;
+    color: white;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+}
 
     .btns {
         justify-content: flex-start;
